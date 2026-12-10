@@ -133,6 +133,21 @@ Captured on a real phone with the dark theme.
 | Exchange rates | `http` (one daily request to ExchangeRate-API) |
 | Testing and CI | `flutter_test`, `bloc_test`, GitHub Actions, an 80% coverage gate |
 
+## Monitoring and observability
+
+A privacy-first app has to watch itself without watching its users, so the app contains no analytics, no tracking and no crash-reporting library.
+
+| What is watched | How |
+|---|---|
+| Crashes and unresponsive-app events | **Google Play Console** quality reports. Phones that chose to share diagnostics with Google report them, grouped by stack trace, device and OS version, with crash and unresponsive rates tracked against Play's thresholds. Nothing is added to the app, and nothing extra leaves the phone. |
+| Staged rollouts | A production release is a draft, then goes out in steps (10%, 50%, 100%). The crash rate is checked in Play Console between steps, and a rollout can be halted. |
+| Build health | Every pull request runs format, analysis and tests in GitHub Actions. The coverage gate fails below 80%, and a failing run never reaches Play. |
+| Release traceability | Each build gets a version code from the pipeline's run number and a checksum on its GitHub release, so a report in Play maps to one commit. |
+| Problems users hit | Reviews and the support email in the store listing. |
+| Failures the app can see itself | The app turns known problems (a damaged backup, an unreadable receipt, a failed rate download) into messages for the user, instead of failing silently. |
+
+If a crash ever needs more detail than Play Console gives, a crash-reporting library can be added later. That would be an explicit, disclosed change to the [privacy policy](docs/privacy-policy.md), not a quiet one.
+
 ## More documentation
 
 | Doc | What is in it |
